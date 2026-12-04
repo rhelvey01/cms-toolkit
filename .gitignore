@@ -5,3 +5,4 @@ profiles/
 !skills/migration-log/templates/site-folder/migration-log.csv
 auth.json
 admin/
+__pycache__/

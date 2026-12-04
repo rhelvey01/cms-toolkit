@@ -1,0 +1,239 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "content.json (scraped copy, images and links for a Cendyn page type)",
+  "type": "object",
+  "required": [
+    "site",
+    "page_type",
+    "pages"
+  ],
+  "$defs": {
+    "field": {
+      "type": "object",
+      "required": [
+        "value",
+        "src"
+      ],
+      "properties": {
+        "value": {},
+        "src": {
+          "enum": [
+            "verbatim",
+            "derived",
+            "authored",
+            "missing"
+          ]
+        },
+        "from": {
+          "type": "string",
+          "description": "source URL, optionally #anchor"
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "properties": {
+    "site": {
+      "type": "string"
+    },
+    "page_type": {
+      "type": "string"
+    },
+    "extracted": {
+      "type": "string",
+      "format": "date"
+    },
+    "pages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "key",
+          "source_url",
+          "fields"
+        ],
+        "properties": {
+          "key": {
+            "type": "string",
+            "description": "slug-style id"
+          },
+          "source_url": {
+            "type": "string"
+          },
+          "method": {
+            "enum": [
+              "screaming-frog",
+              "firecrawl",
+              "browser-innertext",
+              "browser-dom",
+              "tavily-extract",
+              "webfetch"
+            ]
+          },
+          "image_folder_id": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "aliases": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "fields": {
+            "type": "object",
+            "description": "content_key -> field (keys come from the page-type profile)",
+            "additionalProperties": {
+              "$ref": "#/$defs/field"
+            }
+          },
+          "flags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "images": {
+            "type": "array",
+            "description": "Every content image on the page, in page order. URLs only; files are downloaded in a separate step.",
+            "items": {
+              "type": "object",
+              "required": [
+                "url",
+                "src"
+              ],
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "description": "absolute URL of the largest available version"
+                },
+                "alt": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "role": {
+                  "enum": [
+                    "hero",
+                    "gallery",
+                    "inline",
+                    "logo",
+                    "icon",
+                    "background",
+                    "og"
+                  ]
+                },
+                "section": {
+                  "type": "string",
+                  "description": "nearest heading or #anchor"
+                },
+                "order": {
+                  "type": "integer"
+                },
+                "width": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "height": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "slot": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "content_key it should fill, if obvious"
+                },
+                "local_path": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "set only after the download step"
+                },
+                "src": {
+                  "enum": [
+                    "verbatim",
+                    "derived",
+                    "missing"
+                  ]
+                },
+                "note": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "links": {
+            "type": "array",
+            "description": "Every in-content link, in page order.",
+            "items": {
+              "type": "object",
+              "required": [
+                "href",
+                "text",
+                "src"
+              ],
+              "properties": {
+                "href": {
+                  "type": "string",
+                  "description": "absolute URL as found; never rewritten"
+                },
+                "text": {
+                  "type": "string",
+                  "description": "visible link text, or alt of the image inside it"
+                },
+                "type": {
+                  "enum": [
+                    "internal",
+                    "external",
+                    "file",
+                    "tel",
+                    "mailto",
+                    "anchor"
+                  ]
+                },
+                "section": {
+                  "type": "string"
+                },
+                "field": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "content_key whose HTML contains it, if any"
+                },
+                "new_url": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "filled later, once the destination page exists"
+                },
+                "src": {
+                  "enum": [
+                    "verbatim",
+                    "derived"
+                  ]
+                },
+                "note": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

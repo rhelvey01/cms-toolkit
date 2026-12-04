@@ -1,6 +1,6 @@
 ---
 name: skill-upgrader
-description: Turn recurring problems in CMS Toolkit migration-log CSVs into proposed, evidence-cited skill improvements (v1 to v2) with an eval check and Randy's approval before anything changes. Use when asked to "upgrade my skills", "run the skill upgrader", "learn from the migration logs", "what keeps failing in my migrations", or when handed content-jobs folders or migration-log.csv files to improve cendyn-discovery, cendyn-copy, cendyn-page-builder, migration-log or photo-prep. Never auto-promotes; never touches org-managed skills.
+description: Turn recurring problems in CMS Toolkit migration-log CSVs into proposed, evidence-cited skill improvements (v1 to v2) with an eval check and Randy's approval before anything changes. Use when asked to "upgrade my skills", "run the skill upgrader", "learn from the migration logs", "what keeps failing in my migrations", or when handed content-jobs folders or migration-log.csv files to improve cendyn-discovery, cendyn-scraper, cendyn-page-builder, migration-log or photo-prep. Never auto-promotes; never touches org-managed skills.
 ---
 
 # Skill Upgrader (v1)
@@ -11,9 +11,9 @@ Based on the trace-to-skill induction loop (DeepLearning.AI / Oracle, "Building 
 
 ## Scope
 
-**In scope (skills Randy owns):** the skills in this plugin (cendyn-discovery, cendyn-copy, cendyn-page-builder, migration-log, photo-prep), plus Randy's account skills image-prep, photo-delivery-qa and bugherd-to-clickup.
+**In scope (skills Randy owns):** the skills in this plugin (cendyn-discovery, cendyn-scraper, cendyn-page-builder, migration-log, photo-prep), plus Randy's account skills image-prep, photo-delivery-qa and bugherd-to-clickup.
 
-**Out of scope:** every org-managed skill (Product OS, Prototype OS, Web Intelligence OS, cendyn-copywriter, cendyn-design, file-format skills). If a cluster points at one, write it up as a suggestion for the skill's owner and stop. Do not draft a replacement.
+**Out of scope:** every org-managed skill (Product OS, Prototype OS, Web Intelligence OS, cendyn-scraperwriter, cendyn-design, file-format skills). If a cluster points at one, write it up as a suggestion for the skill's owner and stop. Do not draft a replacement.
 
 ## Guardrails (non-negotiable)
 

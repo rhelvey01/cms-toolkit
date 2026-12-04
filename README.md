@@ -5,14 +5,14 @@ Six Claude skills for discovering, moving and recording content in a Cendyn CMS,
 | Skill | Does | Touches the CMS? |
 |---|---|---|
 | `cendyn-discovery` | Maps one template page into a reusable page-type profile | read-only |
-| `cendyn-copy` | Extracts source copy into `content.json`, every field tagged verbatim / derived / authored | no |
+| `cendyn-scraper` | Scrapes source copy, images and links into `content.json`; text tagged verbatim / derived / authored; never downloads photos in Chrome | no |
 | `cendyn-page-builder` | Creates pages from a profile + `content.json`: create → import sections → fill → save → verify. Also places and updates photo galleries (see "Widgets and galleries" in its SKILL.md) | yes (writes) |
-| `migration-log` | Appends rows to the site's single living CSV record after every job | no |
+| `migration-log` | Appends rows to the site's single living CSV record after every job, then shows a per-job HTML report in chat (subagents, models, tokens, pages, words, pictures, errors as a list); jobs stay open until Randy closes them | no |
 | `photo-prep` | Fixes oversized photos (under 20 MB, max 5500 px), makes safe previews, and QA's client photo deliveries | no |
 | `skill-upgrader` | Mines `migration-log.csv` files for recurring problems and proposes evidence-cited skill fixes; nothing changes without approval | no |
 
 ```
-source pages ──► cendyn-copy ──► content.json
+source pages ──► cendyn-scraper ──► content.json
 CMS template ──► cendyn-discovery ──► content-jobs/<site>/page-types/<type>.json
                                               │
 content.json + profile ──► cendyn-page-builder ──► pages in the CMS ──► content-jobs/<site>/migration-log.csv
@@ -24,7 +24,7 @@ content.json + profile ──► cendyn-page-builder ──► pages in the CMS 
 - `skills/cendyn-discovery/references/defaults/`: what is the same on every Cendyn CMS site (modules, widgets, settings, rooms/venues page fields)
 - `skills/cendyn-discovery/references/templates/`: blank page-type profile
 - `skills/cendyn-discovery/references/examples/`: anonymised worked example (rooms page type)
-- `skills/cendyn-copy/references/example-rooms.content.json`: synthetic content showing the provenance tags
+- `skills/cendyn-scraper/references/example-rooms.content.json`: synthetic content showing the provenance tags
 - `skills/migration-log/templates/site-folder/`: blank site folder (instructions.md, mapping.json, migration-log.csv)
 - `skills/skill-upgrader/scripts/mine_logs.py`: deterministic log miner (no LLM, no network)
 - `hooks/`: PreToolUse guard that stops Claude opening oversized images

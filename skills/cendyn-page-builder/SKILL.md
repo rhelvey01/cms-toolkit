@@ -1,6 +1,6 @@
 ---
 name: cendyn-page-builder
-description: Create pages in any Cendyn CMS module from a cendyn-discovery page-type profile and a cendyn-copy content.json — create, import sections, fill, save, verify. Also places and updates photo galleries.
+description: Create pages in any Cendyn CMS module from a cendyn-discovery page-type profile and a cendyn-scraper content.json — create, import sections, fill, save, verify. Also places and updates photo galleries.
 ---
 
 # Cendyn page builder
@@ -8,7 +8,7 @@ description: Create pages in any Cendyn CMS module from a cendyn-discovery page-
 Builds pages in a Cendyn CMS module from two inputs:
 
 - `content-jobs/<site>/page-types/<type>.json`, from `cendyn-discovery`
-- `content.json`, from `cendyn-copy`
+- `content.json`, from `cendyn-scraper`
 
 If either is missing, run that skill first. Don't rediscover inline.
 
