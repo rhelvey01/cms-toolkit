@@ -161,6 +161,8 @@ don't move, unless told otherwise.
 Upload from the organized tree (or `upload-ready/`) with cendyn-page-builder — never from
 `_previews/`.
 
+Any photo that did not come from the client's own delivery (stock or web sources such as Unsplash) needs a row in the photo usage rights sheet in the client's `GEO/` folder; see "GEO folder" in `migration-log`.
+
 ## Reference files
 
 - `reference/naming-convention.md` — recommended filename format; share with clients and

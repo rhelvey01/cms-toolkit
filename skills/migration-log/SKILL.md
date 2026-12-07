@@ -32,6 +32,15 @@ After every job that changed the CMS, before reporting done. Read-only discovery
 - Quote any field containing a comma or newline. Save as UTF-8 with BOM so Excel opens it cleanly.
 - Do not paste raw JSON. Link to files in `content-jobs/<site>/` by name instead.
 
+## GEO folder (standard output of every job)
+
+Every job that writes copy or photos to a site also leaves a `GEO` folder in that client's project folder (`Website Projects/<client>/GEO/`). Create it if missing; update the files in place on later jobs, one copy only. It holds:
+
+1. **Photo usage rights** (`<Client> Photo Usage Rights.xlsx`): one row per photo added this job that did not come from the client's own delivery. Columns: placement, CMS image id, CMS file name, source, photographer, license, commercial use, royalty-free, credit required, suggested credit, source URL, risk notes (identifiable people, signage, trademarks). Read the license from the source's own page, not memory; if a license can't be confirmed, write "not verified" and say what to ask the client. Client-supplied photos get a row marked "client-supplied, rights per client contract" so the sheet covers every photo.
+2. **Fact sheet and derived copy** (`<Client> GEO Fact Sheet and Derived Copy.docx`): a three-column table, `Fact | Location URL | Copy generated`. One row per fact the copy relies on: the fact (bed type, address, hours, amenity), the URL where it was confirmed (source page, booking engine, client document) plus the live page URL, and the exact copy written from it. Pull rows from `content.json`: `from` is the location URL, `value` is the copy, and any `derived` or `authored` field must appear. A fact with no confirming source is written under Notes as unconfirmed, never given a made-up URL.
+
+Check both files exist before reporting the job done; list any row marked "not verified" in `problems`.
+
 ## Job report (HTML artifact, after every job)
 
 After every job that wrote to the CMS, once the log rows are appended, show Randy a job report as a clean HTML artifact in the chat. It gives an accounting of the job: tokens for the main session and every subagent with models, pages updated (unique backend URLs), text fields and words written, pictures updated, and every error as its own list item.

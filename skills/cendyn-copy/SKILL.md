@@ -103,3 +103,4 @@ text (normalize whitespace and curly quotes first). Failures get downgraded to
 - **every `authored` and `missing` field, by page** — this is the review list
 - differences between pages that you kept on purpose
 - overflow (source items that didn't fit the template)
+- GEO fact sheet rows (fact, location URL, copy generated) for the client's `GEO/` folder; see "GEO folder" in `migration-log`
