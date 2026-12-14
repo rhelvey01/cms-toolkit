@@ -1,5 +1,6 @@
 ---
 name: cendyn-page-builder
+model: sonnet
 description: Create pages in any Cendyn CMS module from a cendyn-discovery page-type profile and a cendyn-scraper content.json — create, import sections, fill, save, verify. Also places and updates photo galleries.
 ---
 
@@ -26,6 +27,8 @@ The base Cendyn profile is `skills/cendyn-discovery/references/defaults/`. Use i
    explicit skip. Report any repeater overflow before you build.
 3. **Pick models.** Do the first page on the strongest model and verify it on the front
    end. Pages 2–N are the same steps with different values, so a cheaper model is fine.
+   The skill's default model is Sonnet (see the README table); this step is the one exception, so
+   switch to Opus for the first page of a new page type, then back to Sonnet for pages 2–N.
 
 ## Per page
 

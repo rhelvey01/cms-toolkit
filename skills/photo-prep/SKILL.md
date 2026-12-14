@@ -1,5 +1,6 @@
 ---
 name: photo-prep
+model: sonnet
 description: >
   One pass for hotel/property photos: fixes oversized images (under 20 MB, max 5500 x 5500 px)
   so CMS uploads don't error, makes small previews so Claude can look at photos without

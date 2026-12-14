@@ -1,5 +1,6 @@
 ---
 name: skill-upgrader
+model: opus
 description: Turn recurring problems in CMS Toolkit migration-log CSVs into proposed, evidence-cited skill improvements (v1 to v2) with an eval check and Randy's approval before anything changes. Use when asked to "upgrade my skills", "run the skill upgrader", "learn from the migration logs", "what keeps failing in my migrations", or when handed content-jobs folders or migration-log.csv files to improve cendyn-discovery, cendyn-scraper, cendyn-page-builder, migration-log or photo-prep. Never auto-promotes; never touches org-managed skills.
 ---
 

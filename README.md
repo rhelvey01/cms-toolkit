@@ -11,6 +11,19 @@ Six Claude skills for discovering, moving and recording content in a Cendyn CMS,
 | `photo-prep` | Fixes oversized photos (under 20 MB, max 5500 px), makes safe previews, and QA's client photo deliveries | no |
 | `skill-upgrader` | Mines `migration-log.csv` files for recurring problems and proposes evidence-cited skill fixes; nothing changes without approval | no |
 
+## Model assignments
+
+Each skill sets its model in the `model:` line of its SKILL.md frontmatter. Change it there and in this table together.
+
+| Skill | Model | Why |
+|---|---|---|
+| `cendyn-discovery` | Opus | Reads a template and decides what the page type is; one wrong call spreads to every page built from the profile |
+| `cendyn-scraper` | Sonnet | Extraction with provenance tags; mostly rule-following |
+| `cendyn-page-builder` | Sonnet | Repeated build steps; Opus for the first page of a new page type only (Step 3 in its SKILL.md) |
+| `photo-prep` | Sonnet | Runs the prep scripts, then judges heroes, folder sorting and crop safety |
+| `migration-log` | Opus | Writes the record that `skill-upgrader` learns from |
+| `skill-upgrader` | Opus | Weighs evidence across logs and drafts skill changes for approval |
+
 ```
 source pages ──► cendyn-scraper ──► content.json
 CMS template ──► cendyn-discovery ──► content-jobs/<site>/page-types/<type>.json
