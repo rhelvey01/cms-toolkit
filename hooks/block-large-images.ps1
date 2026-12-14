@@ -1,6 +1,6 @@
 # PreToolUse hook for the Read tool.
 # Blocks Claude from opening an image that is too big to view (which errors the
-# request) and tells it to make a preview with photo-prep instead.
+# request) and tells it to make a preview with the cms-scraper photo-prep sub-skill instead.
 # Fails open: any error in this script lets the Read go through.
 #
 # Limits (override with environment variables):
@@ -40,7 +40,7 @@ try {
         $dims = if ($w -gt 0) { "${w}x${h} px, " } else { "" }
         [Console]::Error.WriteLine(
             "Blocked: '$path' is too big to view ($dims$mb MB; limit $maxPx px / $maxMB MB). " +
-            "Don't open original images directly. Use the photo-prep skill: run prep_images.py with " +
+            "Don't open original images directly. Use the photo-prep sub-skill of cms-scraper (skills/cms-scraper/photo-prep): run prep_images.py with " +
             "--previews (or --previews-only for viewing only) and Read the files in _previews/ or the " +
             "_contact-sheet-*.jpg files instead.")
         exit 2

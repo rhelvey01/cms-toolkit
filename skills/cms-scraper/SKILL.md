@@ -1,7 +1,7 @@
 ---
 name: cms-scraper
 model: sonnet
-description: Scrape copy, images and links from any source website (any CMS) into a provenance-tagged content.json for a Cendyn page type, ready for cendyn-page-builder. Firecrawl first; no browser photo downloads. Replaces cendyn-copy.
+description: Scrape copy, images and links from any source website (any CMS) into a provenance-tagged content.json for a Cendyn page type, ready for cendyn-page-builder. Firecrawl first; no browser photo downloads. Replaces cendyn-copy. Includes the photo-prep sub-skill: shrink photos to CMS limits, make safe previews, QA client photo deliveries.
 ---
 
 # CMS scraper
@@ -12,6 +12,15 @@ destination is Cendyn. Every text field records **where it came from**, so a per
 review anything Claude wrote before it reaches a client site.
 
 Renamed from `cendyn-copy`. Same copy rules; images and links are new.
+
+## Sub-skill: photo-prep
+
+Anything that touches photos goes through `photo-prep/SKILL.md` in this folder: read it before
+opening, resizing, uploading or checking any photo (scraped, or a client delivery). It fixes
+oversized images (under 20 MB, max 5500 px) into `upload-ready/`, makes `_previews/` and contact
+sheets so photos can be looked at safely, and QA's client photo deliveries. It is a sub-skill, not
+a separate plugin skill, so it is reached through this one. Use it when asked to prep, shrink,
+organize or QA photos, find heroes, or check SafeSpace crops.
 
 ## Site folder first
 

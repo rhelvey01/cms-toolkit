@@ -83,7 +83,7 @@ broken hero.
 ## Images
 
 **Never open original photos.** Claude errors on images that are too big. Before
-uploading or looking at any photo, run `photo-prep`: upload from its `upload-ready/`
+uploading or looking at any photo, run the `photo-prep` sub-skill (in `cms-scraper`): upload from its `upload-ready/`
 folder, and view only its `_previews/` files or contact sheets. If the image-read hook
 blocks a file, follow its message instead of retrying.
 

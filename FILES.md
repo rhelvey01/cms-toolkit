@@ -28,7 +28,7 @@ Technical = what it is. ELI5 = the plain version. Paths are relative to `cms-too
 | **skills/cendyn-page-builder/** | | |
 | `SKILL.md` | Create, import sections, fill, save, verify from a profile + `content.json`; also the rules for widgets and galleries (body widget or section); last step is the log. The only skill that writes. | Builds the new pages and handles photo galleries, then writes down what it did. |
 | `references/build.js` | Helpers for create page, fill sections, save. | The hands that fill the form and press save. |
-| **skills/photo-prep/** | | |
+| **skills/cms-scraper/photo-prep/** (sub-skill) | | |
 | `SKILL.md` | One pass for photos: fixes oversize images (under 20 MB, max 5500 x 5500 px, TIFF/BMP to JPEG) into `upload-ready/`, makes 1200 px previews and contact sheets in `_previews/`, then full delivery QA (spec check, heroes, IA sorting, SafeSpace, report, organized folders). Quick-prep mode stops after the fix. Rule: never open original photos. Replaces image-prep and photo-delivery-qa. | Shrinks photos so the CMS and Claude can handle them, then checks and sorts a client's photo delivery. |
 | `scripts/prep_images.py` | Pillow script: resize/compress (`--max-px`, `--max-mb`), previews and contact sheets (`--previews`, `--previews-only`, `--preview-px`). | The photo shrinker. |
 | `scripts/validate_specs.py` | Spec check (size, min/max px, format) to JSON/CSV; skips `_previews/`. | The measuring tape. |

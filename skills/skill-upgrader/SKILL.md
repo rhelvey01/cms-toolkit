@@ -12,7 +12,7 @@ Based on the trace-to-skill induction loop (DeepLearning.AI / Oracle, "Building 
 
 ## Scope
 
-**In scope (skills Randy owns):** the skills in this plugin (cendyn-discovery, cms-scraper, cendyn-page-builder, migration-log, photo-prep), plus Randy's account skills image-prep, photo-delivery-qa and bugherd-to-clickup.
+**In scope (skills Randy owns):** the skills in this plugin (cendyn-discovery, cms-scraper, cendyn-page-builder, migration-log, and its photo-prep sub-skill), plus Randy's account skills image-prep, photo-delivery-qa and bugherd-to-clickup.
 
 **Out of scope:** every org-managed skill (Product OS, Prototype OS, Web Intelligence OS, cendyn-copywriter, cendyn-design, file-format skills). If a cluster points at one, write it up as a suggestion for the skill's owner and stop. Do not draft a replacement.
 

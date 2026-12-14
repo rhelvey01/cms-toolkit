@@ -1,5 +1,5 @@
 {
-  "description": "Blocks Claude from opening full-size images (which errors out) and points it to photo-prep instead.",
+  "description": "Blocks Claude from opening full-size images (which errors out) and points it to the cms-scraper photo-prep sub-skill instead.",
   "hooks": {
     "PreToolUse": [
       {

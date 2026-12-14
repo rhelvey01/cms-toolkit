@@ -6,7 +6,7 @@ SKILL_HINTS = {
  "cendyn-page-builder": ["section","import","save","fill","create page","widget","gallery","verify","publish"],
  "cms-scraper": ["copy","firecrawl","extract","verbatim","content.json","scrape","source site"],
  "cendyn-discovery": ["profile","probe","discovery","page-type","mapping","template page"],
- "image-prep": ["image","photo","20 mb","5500","dimension","file size","resize"],
+ "photo-prep": ["image","photo","20 mb","5500","dimension","file size","resize"],
  "migration-log": ["log","csv","row","column"],
 }
 STOP=set("the a an and or to of in on for was were is it be not by with at as from this that had has".split())
