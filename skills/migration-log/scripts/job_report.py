@@ -8,7 +8,7 @@ Usage:
 Reads <site-folder>/migration-log.csv; for the rows of that job:
   pages updated = unique backend_url values (read-only rows excluded)
   errors        = every `problems` entry, one list item each (split on newlines and "; ")
-Reads --content (the job's content.json from cendyn-scraper):
+Reads --content (the job's content.json from cms-scraper):
   text fields   = fields written (src is not "missing", value not empty)
   words         = words in those fields, HTML tags stripped
 Reads --usage (written by Claude at the end of the job; "text_fields_written" and "words" stand in

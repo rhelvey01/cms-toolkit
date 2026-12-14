@@ -1,10 +1,10 @@
 ---
-name: cendyn-scraper
+name: cms-scraper
 model: sonnet
 description: Scrape copy, images and links from any source website (any CMS) into a provenance-tagged content.json for a Cendyn page type, ready for cendyn-page-builder. Firecrawl first; no browser photo downloads. Replaces cendyn-copy.
 ---
 
-# Cendyn scraper
+# CMS scraper
 
 Pulls **copy, images and links** from source pages into `content.json`. The source can be
 any site on any platform (WordPress, Squarespace, a custom build, a Cendyn site); only the

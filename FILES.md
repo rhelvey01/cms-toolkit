@@ -20,7 +20,7 @@ Technical = what it is. ELI5 = the plain version. Paths are relative to `cms-too
 | `references/defaults/page-types/rooms.json`, `venues.json` | Default room and venue page-level fields, tabs, gallery pattern. | How a room or venue page is normally built. |
 | `references/templates/page-type.json` | Blank page-type profile. | Empty form for a new kind of page. |
 | `references/examples/example-site/mapping.json`, `page-types/rooms.json` | Anonymised sample profile. | A fake finished profile to copy from. |
-| **skills/cendyn-scraper/** | | |
+| **skills/cms-scraper/** | | |
 | `SKILL.md` | Scrape copy, images and links from any source site into `content.json`, tagging each text field verbatim / derived / authored. | Gather the old site's words and note where each came from. |
 | `references/content.schema.json` | JSON Schema for `content.json`. | The blank form for the copied words. |
 | `references/example-rooms.content.json` | Synthetic `content.json` showing provenance tags, images and links. | A fake sample of copied words, photos and links. |
