@@ -1,5 +1,6 @@
 ---
 name: migration-log
+model: opus
 description: Keep one living migration record per site as a CSV. After any write to a Cendyn CMS (page edit, section change, category or setting change), append rows with the date, prompt, backend and live URLs, sections touched, result and problems. Use at the end of every discovery-to-build job, or when asked to log, record or summarise what was changed on a site.
 ---
 
@@ -58,7 +59,7 @@ After every job that wrote to the CMS, once the log rows are appended, show Rand
    - No subagents: `"subagents": []`. The report says all work ran in the main session.
    - `images_placed`: pictures actually uploaded or placed this job. `null` if not counted.
    - `errors`: failures that belong to the job, not to one page (a subagent that failed, a skipped step). Page errors come from the `problems` column.
-2. Run, with the job's `content.json` from `cendyn-scraper` (fields and words come from it):
+2. Run, with the job's `content.json` from `cms-scraper` (fields and words come from it):
    `python3 -I skills/migration-log/scripts/job_report.py content-jobs/<site> --job "<job>" --date <YYYY-MM-DD> --content <content.json> --usage content-jobs/<site>/job-usage.json`
    It writes `content-jobs/<site>/reports/<date>-<job>.html` (and a `.json` with the same numbers). No packages needed.
 3. Publish that HTML with the Artifact tool as a private artifact, so it shows in the chat. Do not make a PDF. Reply with one line of headline counts; the artifact carries the detail. Flag any "not recorded".

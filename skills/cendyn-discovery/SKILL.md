@@ -1,5 +1,6 @@
 ---
 name: cendyn-discovery
+model: opus
 description: Map any Cendyn CMS module (rooms, offers, venues, events, blog, ACM pages) from one template page into a reusable page-type profile. Read-only. Run before migrating content into a new site or page type.
 ---
 

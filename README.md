@@ -1,18 +1,48 @@
 # CMS Toolkit
 
-Six Claude skills for discovering, moving and recording content in a Cendyn CMS, prepping photos, and improving the skills themselves, for any page type (rooms, offers, venues, events, blog, galleries, sections…).
+Five Claude skills (one with a sub-skill) for discovering, moving and recording content in a Cendyn CMS and improving the skills themselves, for any page type (rooms, offers, venues, events, blog, galleries, sections…).
 
-| Skill | Does | Touches the CMS? |
-|---|---|---|
-| `cendyn-discovery` | Maps one template page into a reusable page-type profile | read-only |
-| `cendyn-scraper` | Scrapes source copy, images and links into `content.json`; text tagged verbatim / derived / authored; never downloads photos in Chrome | no |
-| `cendyn-page-builder` | Creates pages from a profile + `content.json`: create → import sections → fill → save → verify. Also places and updates photo galleries (see "Widgets and galleries" in its SKILL.md) | yes (writes) |
-| `migration-log` | Appends rows to the site's single living CSV record after every job, then shows a per-job HTML report in chat (subagents, models, tokens, pages, words, pictures, errors as a list); jobs stay open until Randy closes them | no |
-| `photo-prep` | Fixes oversized photos (under 20 MB, max 5500 px), makes safe previews, and QA's client photo deliveries | no |
-| `skill-upgrader` | Mines `migration-log.csv` files for recurring problems and proposes evidence-cited skill fixes; nothing changes without approval | no |
+| Skill | Does | Tools | Model | Touches the CMS? |
+|---|---|---|---|---|
+| `cendyn-discovery` | Maps one finished template page into a reusable page-type profile (see below) | `javascript_tool` and `get_page_text` in the signed-in admin tab (built-in browser or Claude in Chrome); Figma, planned | Opus | read-only |
+| `cms-scraper` | Scrapes source copy, images and links into `content.json`; text tagged verbatim / derived / authored; never downloads photos in Chrome | Firecrawl, Screaming Frog CSV, `javascript_tool`, `scripts/download_images.py`; WebFetch last resort | Sonnet | no |
+| &nbsp;&nbsp;↳ `photo-prep` (sub-skill) | Fixes oversized photos (under 20 MB, max 5500 px), makes safe previews, and QA's client photo deliveries | Python and Pillow (`prep_images.py`, `validate_specs.py`), image-read guard hook | Sonnet (inherits `cms-scraper`) | no |
+| `cendyn-page-builder` | Creates pages from a profile + `content.json`: create → import sections → fill → save → verify. Also places and updates photo galleries (see "Widgets and galleries" in its SKILL.md) | `javascript_tool` in the signed-in CMS admin tab, `references/build.js` helpers | Sonnet; Opus for the first page of a new page type | yes (writes) |
+| `migration-log` | Appends rows to the site's single living CSV record after every job, then shows a per-job HTML report in chat (subagents, models, tokens, pages, words, pictures, errors as a list); jobs stay open until Randy closes them | Python (`job_report.py`), HTML artifact | Opus | no |
+| `skill-upgrader` | Mines `migration-log.csv` files for recurring problems and proposes evidence-cited skill fixes; nothing changes without approval | Python (`mine_logs.py`, no LLM, no network) | Opus | no |
+
+Models are set in each skill's `model:` frontmatter line. Change it there and in this table together. `photo-prep` lives inside `cms-scraper`, so it is reached through that skill rather than listed on its own.
+
+## Agents
+
+Skills run in your session. These three agents run the same skills in a separate context, for work that is repetitive, parallel or noisy. Each one reads its skill's SKILL.md and follows it; they add no new rules. All three return facts to the main session, which writes the migration log. Agents can't launch agents, so scraping and photo work run in sequence: `cms-scraper-page` agents download originals and report their folders, then the main session launches one `photo-prep` agent over all of them.
+
+| Agent | Runs | Model | Why an agent |
+|---|---|---|---|
+| `photo-prep` | the `photo-prep` sub-skill on a batch | Sonnet | Image work floods the context |
+| `cms-scraper-page` | `cms-scraper` for one page; launch one per page in parallel | Sonnet | Pages are independent |
+| `page-builder-batch` | `cendyn-page-builder` for pages 2–N; refuses to start until the first page is approved | Sonnet | Same steps, different values; the human checkpoints stay in the main session |
+
+`cendyn-discovery`, the first page build and `migration-log` stay skills because they need you in the loop or your open browser tab.
+
+## cendyn-discovery
+
+Discovery answers one question: *how is this kind of page built in this CMS?* It studies one finished page (the template) and writes a page-type profile: the page-level fields, the sections and widgets on it, the image folders, and which parts take copy. `cendyn-page-builder` uses that profile to make more pages like the template, and `cms-scraper` uses it to know which `content.json` keys to fill.
+
+- Read-only. It never writes to the CMS.
+- Site folder first (`content-jobs/<site>/`), then the shared Cendyn defaults. It records only what differs for this site.
+- Stops early when a profile for that page type already exists and the template hasn't changed.
+
+**Planned: Figma to CMS page, with a human in the loop.** The goal is to save the hand-translation step between a design and a built page. Not built yet; discovery stays read-only and the page-builder stays the only skill that writes.
+
+1. Read the Figma frames for a page and match each one to a CMS section from the site's section library.
+2. Draft the mapping (frame → section, text and image slots → `content_key`s) and flag every frame with no clean match.
+3. **Human checkpoint 1:** Randy approves or edits the mapping before anything is built.
+4. Hand the approved mapping to `cendyn-page-builder` to build the first page.
+5. **Human checkpoint 2:** compare the built page to the frame; only then run the remaining pages.
 
 ```
-source pages ──► cendyn-scraper ──► content.json
+source pages ──► cms-scraper ──► content.json
 CMS template ──► cendyn-discovery ──► content-jobs/<site>/page-types/<type>.json
                                               │
 content.json + profile ──► cendyn-page-builder ──► pages in the CMS ──► content-jobs/<site>/migration-log.csv
@@ -24,7 +54,8 @@ content.json + profile ──► cendyn-page-builder ──► pages in the CMS 
 - `skills/cendyn-discovery/references/defaults/`: what is the same on every Cendyn CMS site (modules, widgets, settings, rooms/venues page fields)
 - `skills/cendyn-discovery/references/templates/`: blank page-type profile
 - `skills/cendyn-discovery/references/examples/`: anonymised worked example (rooms page type)
-- `skills/cendyn-scraper/references/example-rooms.content.json`: synthetic content showing the provenance tags
+- `skills/cms-scraper/photo-prep/`: the photo sub-skill (scripts, spec and IA references)
+- `skills/cms-scraper/references/example-rooms.content.json`: synthetic content showing the provenance tags
 - `skills/migration-log/templates/site-folder/`: blank site folder (instructions.md, mapping.json, migration-log.csv)
 - `skills/skill-upgrader/scripts/mine_logs.py`: deterministic log miner (no LLM, no network)
 - `hooks/`: PreToolUse guard that stops Claude opening oversized images

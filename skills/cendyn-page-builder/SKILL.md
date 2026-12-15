@@ -1,6 +1,7 @@
 ---
 name: cendyn-page-builder
-description: Create pages in any Cendyn CMS module from a cendyn-discovery page-type profile and a cendyn-scraper content.json — create, import sections, fill, save, verify. Also places and updates photo galleries.
+model: sonnet
+description: Create pages in any Cendyn CMS module from a cendyn-discovery page-type profile and a cms-scraper content.json — create, import sections, fill, save, verify. Also places and updates photo galleries.
 ---
 
 # Cendyn page builder
@@ -8,7 +9,7 @@ description: Create pages in any Cendyn CMS module from a cendyn-discovery page-
 Builds pages in a Cendyn CMS module from two inputs:
 
 - `content-jobs/<site>/page-types/<type>.json`, from `cendyn-discovery`
-- `content.json`, from `cendyn-scraper`
+- `content.json`, from `cms-scraper`
 
 If either is missing, run that skill first. Don't rediscover inline.
 
@@ -26,6 +27,8 @@ The base Cendyn profile is `skills/cendyn-discovery/references/defaults/`. Use i
    explicit skip. Report any repeater overflow before you build.
 3. **Pick models.** Do the first page on the strongest model and verify it on the front
    end. Pages 2–N are the same steps with different values, so a cheaper model is fine.
+   The skill's default model is Sonnet (see the README table); this step is the one exception, so
+   switch to Opus for the first page of a new page type, then back to Sonnet for pages 2–N.
 
 ## Per page
 
@@ -80,7 +83,7 @@ broken hero.
 ## Images
 
 **Never open original photos.** Claude errors on images that are too big. Before
-uploading or looking at any photo, run `photo-prep`: upload from its `upload-ready/`
+uploading or looking at any photo, run the `photo-prep` sub-skill (in `cms-scraper`): upload from its `upload-ready/`
 folder, and view only its `_previews/` files or contact sheets. If the image-read hook
 blocks a file, follow its message instead of retrying.
 
