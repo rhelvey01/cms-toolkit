@@ -1,6 +1,6 @@
 ---
 name: migration-log
-model: opus
+model: sonnet
 description: Keep one living migration record per site as a CSV. After any write to a Cendyn CMS (page edit, section change, category or setting change), append rows with the date, prompt, backend and live URLs, sections touched, result and problems. Use at the end of every discovery-to-build job, or when asked to log, record or summarise what was changed on a site.
 ---
 
