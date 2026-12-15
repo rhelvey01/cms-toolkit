@@ -170,6 +170,12 @@ Default is URLs only. When photos must be on disk (for photo-prep and CMS upload
 Downloaded originals go to `photo-prep` **before** anything is looked at or uploaded
 (20 MB / 5500 px limits, safe previews).
 
+**Run photo-prep after the scrape, not inside it.** When pages are scraped by
+`cms-scraper-page` agents in parallel, each agent only downloads and reports its output
+folder. Subagents can't launch other subagents, so the main session then launches one
+`photo-prep` agent over all the folders (or runs the sub-skill itself for a handful of
+photos). Don't process the same photos twice.
+
 ## Verbatim check
 
 For every `verbatim` text field, confirm its text appears as a substring of the raw source

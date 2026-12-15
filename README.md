@@ -15,7 +15,7 @@ Models are set in each skill's `model:` frontmatter line. Change it there and in
 
 ## Agents
 
-Skills run in your session. These three agents run the same skills in a separate context, for work that is repetitive, parallel or noisy. Each one reads its skill's SKILL.md and follows it; they add no new rules. All three return facts to the main session, which writes the migration log.
+Skills run in your session. These three agents run the same skills in a separate context, for work that is repetitive, parallel or noisy. Each one reads its skill's SKILL.md and follows it; they add no new rules. All three return facts to the main session, which writes the migration log. Agents can't launch agents, so scraping and photo work run in sequence: `cms-scraper-page` agents download originals and report their folders, then the main session launches one `photo-prep` agent over all of them.
 
 | Agent | Runs | Model | Why an agent |
 |---|---|---|---|
