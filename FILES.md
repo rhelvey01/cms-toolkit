@@ -42,6 +42,10 @@ Technical = what it is. ELI5 = the plain version. Paths are relative to `cms-too
 | **skills/skill-upgrader/** | | |
 | `SKILL.md` | Trace-to-skill loop: mine migration logs, cluster problems seen in 2+ jobs, diagnose, draft an evidence-cited diff with evals, human approve/reject with reason, promote with a `.history/` backup. Token-space only; never touches org skills. | Reads the notebooks, spots mistakes that keep happening, and suggests a fix to the recipe, but only you can say yes. |
 | `scripts/mine_logs.py` | Deterministic CSV miner: dedups per job, clusters similar problems, guesses the skill, redacts emails/phones/card numbers, skips `_template` and reference rows. | The detective that finds repeat problems for free. |
+| **agents/** | | |
+| `photo-prep.md` | Subagent that runs the photo-prep sub-skill on a batch in its own context. | A helper that handles big photo piles so the main chat stays clear. |
+| `cms-scraper-page.md` | Subagent that scrapes one source page into a content.json fragment; one per page, in parallel. | A helper that copies one old page's words. |
+| `page-builder-batch.md` | Subagent that builds pages 2-N after a human approves the first. | A helper that repeats a page you already signed off. |
 | **hooks/** | | |
 | `hooks.json` | PreToolUse hook on Read that runs the image check below. | The bouncer at the door. |
 | `block-large-images.ps1` | Blocks Read on images over 2000 px or 3.5 MB (override with `CMS_IMG_MAX_PX` / `CMS_IMG_MAX_MB`) and points Claude to photo-prep. Fails open on errors. | Stops Claude opening a photo too big for it, so it doesn't crash. |

@@ -13,6 +13,18 @@ Five Claude skills (one with a sub-skill) for discovering, moving and recording 
 
 Models are set in each skill's `model:` frontmatter line. Change it there and in this table together. `photo-prep` lives inside `cms-scraper`, so it is reached through that skill rather than listed on its own.
 
+## Agents
+
+Skills run in your session. These three agents run the same skills in a separate context, for work that is repetitive, parallel or noisy. Each one reads its skill's SKILL.md and follows it; they add no new rules. All three return facts to the main session, which writes the migration log.
+
+| Agent | Runs | Model | Why an agent |
+|---|---|---|---|
+| `photo-prep` | the `photo-prep` sub-skill on a batch | Sonnet | Image work floods the context |
+| `cms-scraper-page` | `cms-scraper` for one page; launch one per page in parallel | Sonnet | Pages are independent |
+| `page-builder-batch` | `cendyn-page-builder` for pages 2–N; refuses to start until the first page is approved | Sonnet | Same steps, different values; the human checkpoints stay in the main session |
+
+`cendyn-discovery`, the first page build and `migration-log` stay skills because they need you in the loop or your open browser tab.
+
 ## cendyn-discovery
 
 Discovery answers one question: *how is this kind of page built in this CMS?* It studies one finished page (the template) and writes a page-type profile: the page-level fields, the sections and widgets on it, the image folders, and which parts take copy. `cendyn-page-builder` uses that profile to make more pages like the template, and `cms-scraper` uses it to know which `content.json` keys to fill.
