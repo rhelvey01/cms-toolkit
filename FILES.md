@@ -18,6 +18,7 @@ Technical = what it is. ELI5 = the plain version. Paths are relative to `cms-too
 | `references/defaults/widgets.json` | The 20 widgets with settings and parameters. | Normal list of drop-in widgets. |
 | `references/defaults/settings.json` | Page Manager, layout and site settings structure. | Normal settings map. |
 | `references/defaults/page-types/rooms.json`, `venues.json` | Default room and venue page-level fields, tabs, gallery pattern. | How a room or venue page is normally built. |
+| `references/ia-format.md` | The site IA input: accepted forms, normalized `ia.csv` columns, how the scraper and builder use it. | The page list both skills work from. |
 | `references/figma-mapping.md` | The Figma-to-CMS-page process: frames to blocks, match to sections, map slots, two human checkpoints, figma map shape. | The steps for turning a design into a build plan you approve. |
 | `references/templates/page-type.json` | Blank page-type profile. | Empty form for a new kind of page. |
 | `references/examples/example-site/mapping.json`, `page-types/rooms.json` | Anonymised sample profile. | A fake finished profile to copy from. |
@@ -38,6 +39,7 @@ Technical = what it is. ELI5 = the plain version. Paths are relative to `cms-too
 | `SKILL.md` | Rules for the site folder and its one running CSV log: columns, one row per page per job, mandatory problems. | The rules for the notebook. |
 | `templates/site-folder/instructions.md` | Blank site rules. | A blank "read me first" sheet for a site. |
 | `templates/site-folder/mapping.json` | Blank site mapping: differences, source mapping, section library. | A blank cheat sheet of what is odd about this site and its building blocks. |
+| `templates/site-folder/ia.csv` | Header-only blank site IA. | An empty page list for a site. |
 | `templates/site-folder/migration-log.csv` | Header-only blank log. | An empty notebook page. |
 | `scripts/job_report.py` | Builds the per-job HTML report shown as an artifact: subagents, models, tokens, unique pages, fields, words, pictures, errors as a list. | The receipt for a job. |
 | **skills/skill-upgrader/** | | |

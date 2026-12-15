@@ -6,12 +6,14 @@ description: Create pages in any Cendyn CMS module from a cendyn-discovery page-
 
 # Cendyn page builder
 
-Builds pages in a Cendyn CMS module from two inputs:
+Builds pages in a Cendyn CMS module from three inputs:
+
+- the site IA (`content-jobs/<site>/ia.csv`, or a sitemap sheet or outline; format in `skills/cendyn-discovery/references/ia-format.md`): which pages to create, with title, slug, parent and nav order
 
 - `content-jobs/<site>/page-types/<type>.json`, from `cendyn-discovery`
 - `content.json`, from `cms-scraper`
 
-If either is missing, run that skill first. Don't rediscover inline.
+If any is missing, get it first (ask for the IA; run the other skills for the rest). Don't rediscover inline. Create only pages the IA lists, match `content.json` pages by `ia_id`, and report IA rows with no content and content with no IA row before building. The IA is read-only; record results in `migration-log.csv`.
 
 ## Site folder first
 

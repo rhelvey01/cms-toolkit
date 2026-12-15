@@ -33,7 +33,12 @@ The base Cendyn profile is `skills/cendyn-discovery/references/defaults/`. Use i
 | Input | Example |
 |---|---|
 | `source_urls[]`, a site root to map, or a Screaming Frog CSV | the client's existing pages |
+| `ia`, the site IA in any form | `content-jobs/<site>/ia.csv`, a sitemap sheet, an outline or a URL list; format in `skills/cendyn-discovery/references/ia-format.md` |
 | `page_type` profile | `content-jobs/<site>/page-types/<type>.json` from `cendyn-discovery` |
+
+Scrape only the source URLs the IA lists for this page type, and set each page's `ia_id` in
+`content.json`. IA rows with no source URL need authored copy: list them, don't invent text.
+No IA: ask for one in any form first.
 
 The profile's `content_key` values decide which keys `content.json` must contain. Read
 it first; extract only what the page type uses. Images and links are captured for every

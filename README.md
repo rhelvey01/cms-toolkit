@@ -11,6 +11,8 @@ Five Claude skills (one with a sub-skill) for discovering, moving and recording 
 | `migration-log` | Appends rows to the site's single living CSV record after every job, then shows a per-job HTML report in chat (subagents, models, tokens, pages, words, pictures, errors as a list); jobs stay open until Randy closes them | Python (`job_report.py`), HTML artifact | Sonnet | no |
 | `skill-upgrader` | Mines `migration-log.csv` files for recurring problems and proposes evidence-cited skill fixes; nothing changes without approval | Python (`mine_logs.py`, no LLM, no network) | Opus | no |
 
+`cms-scraper` and `cendyn-page-builder` both take the site IA (the page list: titles, slugs, parents, page types, source URLs) in any form; see `skills/cendyn-discovery/references/ia-format.md`.
+
 Models are set in each skill's `model:` frontmatter line. Change it there and in this table together. `photo-prep` lives inside `cms-scraper`, so it is reached through that skill rather than listed on its own.
 
 ## Agents
@@ -45,6 +47,7 @@ Discovery answers one question: *how is this kind of page built in this CMS?* It
 Discovery still writes nothing to the CMS. Figma access is through a connector if one is available, otherwise Claude in Chrome.
 
 ```
+site IA ──► cms-scraper and cendyn-page-builder (both read it)
 source pages ──► cms-scraper ──► content.json
 CMS template ──► cendyn-discovery ──► content-jobs/<site>/page-types/<type>.json
                                               │

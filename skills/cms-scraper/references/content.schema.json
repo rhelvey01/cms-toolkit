@@ -59,6 +59,10 @@
             "type": "string",
             "description": "slug-style id"
           },
+          "ia_id": {
+            "type": "string",
+            "description": "id of the site IA row this page came from (see cendyn-discovery/references/ia-format.md)"
+          },
           "source_url": {
             "type": "string"
           },
