@@ -33,13 +33,16 @@ Discovery answers one question: *how is this kind of page built in this CMS?* It
 - Site folder first (`content-jobs/<site>/`), then the shared Cendyn defaults. It records only what differs for this site.
 - Stops early when a profile for that page type already exists and the template hasn't changed.
 
-**Planned: Figma to CMS page, with a human in the loop.** The goal is to save the hand-translation step between a design and a built page. Not built yet; discovery stays read-only and the page-builder stays the only skill that writes.
+**Enhancement: Figma to CMS page, with a human in the loop.** Same setup as the template-page mode (site folder first, defaults, read-only, a dry run before anything is built), with a Figma file as the input instead of a finished page. The full process is in `skills/cendyn-discovery/references/figma-mapping.md`. Defined but untested.
 
-1. Read the Figma frames for a page and match each one to a CMS section from the site's section library.
-2. Draft the mapping (frame → section, text and image slots → `content_key`s) and flag every frame with no clean match.
-3. **Human checkpoint 1:** Randy approves or edits the mapping before anything is built.
-4. Hand the approved mapping to `cendyn-page-builder` to build the first page.
-5. **Human checkpoint 2:** compare the built page to the frame; only then run the remaining pages.
+1. Read the Figma frames and split each into blocks.
+2. Match each block to a section in the site's section library, with a confidence score. Low matches and gaps are shown, never forced.
+3. Map each design text, image and link to an element and a `content_key`, and flag repeater overflow.
+4. **Human checkpoint 1:** Randy approves or edits the map (`content-jobs/<site>/figma-maps/<page>.json`) before anything is built.
+5. `cendyn-page-builder` builds the first page from the approved map.
+6. **Human checkpoint 2:** compare the built page to the frame; only then run the remaining pages.
+
+Discovery still writes nothing to the CMS. Figma access is through a connector if one is available, otherwise Claude in Chrome.
 
 ```
 source pages ──► cms-scraper ──► content.json

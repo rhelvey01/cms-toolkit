@@ -18,6 +18,7 @@ Technical = what it is. ELI5 = the plain version. Paths are relative to `cms-too
 | `references/defaults/widgets.json` | The 20 widgets with settings and parameters. | Normal list of drop-in widgets. |
 | `references/defaults/settings.json` | Page Manager, layout and site settings structure. | Normal settings map. |
 | `references/defaults/page-types/rooms.json`, `venues.json` | Default room and venue page-level fields, tabs, gallery pattern. | How a room or venue page is normally built. |
+| `references/figma-mapping.md` | The Figma-to-CMS-page process: frames to blocks, match to sections, map slots, two human checkpoints, figma map shape. | The steps for turning a design into a build plan you approve. |
 | `references/templates/page-type.json` | Blank page-type profile. | Empty form for a new kind of page. |
 | `references/examples/example-site/mapping.json`, `page-types/rooms.json` | Anonymised sample profile. | A fake finished profile to copy from. |
 | **skills/cms-scraper/** | | |

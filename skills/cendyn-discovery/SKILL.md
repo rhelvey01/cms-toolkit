@@ -41,6 +41,10 @@ same-origin `fetch` + `DOMParser`. Helpers are at the end of this file.
 - If `browser_batch` / `get_page_text` error, use `javascript_tool` + screenshots.
 - If the browser bridge times out twice, stop and tell the user. Don't keep retrying.
 
+## Mode: Figma to CMS page
+
+When the input is a Figma file instead of a finished template page, follow `references/figma-mapping.md`: split the frames into blocks, match each to a section in the site's section library, map the slots, and stop at a human checkpoint before anything is built. Still read-only on the CMS; it writes only the figma map to `content-jobs/<site>/figma-maps/`.
+
 ## Steps
 
 ### 1. Module inventory
