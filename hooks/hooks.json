@@ -7,7 +7,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"${CLAUDE_PLUGIN_ROOT}/hooks/block-large-images.ps1\"",
+            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/block-large-images.sh\"",
             "timeout": 15
           }
         ]

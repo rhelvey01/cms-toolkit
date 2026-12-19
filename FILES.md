@@ -44,7 +44,8 @@ Technical = what it is. ELI5 = the plain version. Paths are relative to `cms-too
 | `scripts/mine_logs.py` | Deterministic CSV miner: dedups per job, clusters similar problems, guesses the skill, redacts emails/phones/card numbers, skips `_template` and reference rows. | The detective that finds repeat problems for free. |
 | **hooks/** | | |
 | `hooks.json` | PreToolUse hook on Read that runs the image check below. | The bouncer at the door. |
-| `block-large-images.ps1` | Blocks Read on images over 2000 px or 3.5 MB (override with `CMS_IMG_MAX_PX` / `CMS_IMG_MAX_MB`) and points Claude to photo-prep. Fails open on errors. | Stops Claude opening a photo too big for it, so it doesn't crash. |
+| `block-large-images.sh` | Launcher the hook runs. Exits at once for non-image reads (no Python started); otherwise finds `python3`/`python`/`py` and runs the check. Fails open if no Python. | The doorman who only calls security for photos. |
+| `block_large_images.py` | Blocks Read on images over 2000 px or 3.5 MB (override with `CMS_IMG_MAX_PX` / `CMS_IMG_MAX_MB`) and points Claude to photo-prep. Standard library only (reads the image header for JPEG, PNG, GIF, BMP, WebP, TIFF). Fails open on errors. Works on Windows (Git Bash), Mac and Linux. | Stops Claude opening a photo too big for it, so it doesn't crash. |
 | **.git/** | Git metadata (hooks, objects, logs, refs; branch `main`, remote `origin`). | The history book. Do not edit. |
 
 Not committed, in `content-jobs/`: one folder per site (`<site>/` with instructions.md, mapping.json, migration-log.csv, optional page-types/, source-files/), plus `_template/` and `_superseded/`. Every skill reads the site folder first.

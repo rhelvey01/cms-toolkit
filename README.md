@@ -27,7 +27,7 @@ content.json + profile ──► cendyn-page-builder ──► pages in the CMS 
 - `skills/cendyn-scraper/references/example-rooms.content.json`: synthetic content showing the provenance tags
 - `skills/migration-log/templates/site-folder/`: blank site folder (instructions.md, mapping.json, migration-log.csv)
 - `skills/skill-upgrader/scripts/mine_logs.py`: deterministic log miner (no LLM, no network)
-- `hooks/`: PreToolUse guard that stops Claude opening oversized images
+- `hooks/`: PreToolUse guard that stops Claude opening oversized images (needs Python 3, already required by photo-prep; on Windows it runs through Git Bash)
 
 ## Defaults here, differences outside
 
